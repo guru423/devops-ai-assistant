@@ -81,10 +81,10 @@ def chat():
 
     try:
         resp = requests.post(
-            GEMINI_URL,
-            headers={"Content-Type": "application/json", "x-goog-api-key": API_KEY},
-            json=payload,
-            timeout=60,
+           f"{GEMINI_URL}?key={API_KEY}",
+           headers={"Content-Type": "application/json"},
+           json=payload,
+           timeout=60,
         )
         resp.raise_for_status()
         result = resp.json()
